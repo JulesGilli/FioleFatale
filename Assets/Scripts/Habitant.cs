@@ -16,15 +16,16 @@ public class Habitant : MonoBehaviour
 
     void NouveauBut()
     {
-        but = new Vector3(Random.Range(-17f, 17f), 0, Random.Range(-12f, 12f));
+        but = Village.PointAuHasard();
     }
 
     void Update()
     {
-        if (Vector3.Distance(transform.position, but) < .5f) NouveauBut();
+        // le random c'est pour pas qu'ils restent bloqués derriere une maison
+        if (Vector3.Distance(transform.position, but) < .5f || Random.value < Time.deltaTime * .1f) NouveauBut();
 
         Vector3 dir = (but - transform.position).normalized;
-        transform.position += dir * vitesse * Time.deltaTime;
+        transform.position = Village.instance.Evite(transform.position + dir * vitesse * Time.deltaTime, .3f);
         if (dir != Vector3.zero) transform.rotation = Quaternion.LookRotation(dir);
 
         pas += Time.deltaTime * vitesse * 5;
