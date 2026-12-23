@@ -1,9 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Foule : MonoBehaviour
 {
     public Habitant prefab;
     public int nombre = 40;
+    public List<Habitant> habitants = new List<Habitant>();
 
     float timer;
 
@@ -15,10 +17,12 @@ public class Foule : MonoBehaviour
 
     void Update()
     {
+        habitants.RemoveAll(h => h == null || h.mort);
+
         // les nouveaux arrivent par la route
         // TODO les faire sortir des maisons
         timer += Time.deltaTime;
-        if (transform.childCount < nombre && timer > 1)
+        if (habitants.Count < nombre && timer > 1)
         {
             timer = 0;
             float x = Random.value < .5f ? -Village.X : Village.X;
@@ -28,6 +32,17 @@ public class Foule : MonoBehaviour
 
     void Spawn(Vector3 p)
     {
-        Instantiate(prefab, Village.instance.Evite(p, .3f), Quaternion.identity, transform);
+        Habitant h = Instantiate(prefab, Village.instance.Evite(p, .3f), Quaternion.identity, transform);
+        habitants.Add(h);
+    }
+
+    public void Touche(Vector3 centre, float rayon)
+    {
+        foreach (Habitant h in habitants)
+        {
+            if (h == null || h.mort) continue;
+            if (Vector3.Distance(h.transform.position, centre) > rayon) continue;
+            h.Meurt(centre, 8);
+        }
     }
 }

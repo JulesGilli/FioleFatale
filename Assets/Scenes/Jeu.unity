@@ -212,6 +212,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Foule
   prefab: {fileID: 6810302495106552308, guid: a20d1dfed46270d43b1017c701a0e7b6, type: 3}
   nombre: 40
+  habitants: []
 --- !u!4 &156015813
 Transform:
   m_ObjectHideFlags: 0
@@ -550,6 +551,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1723871756830520373, guid: b60768f8181b7c546bfb808dd8315b34, type: 3}
   m_PrefabInstance: {fileID: 366562148}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &366757239
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 366757241}
+  - component: {fileID: 366757240}
+  m_Layer: 0
+  m_Name: Jeu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &366757240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366757239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03bef2ee450a2684096b4b25284f2d50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Jeu
+  foule: {fileID: 156015812}
+  potionPrefab: {fileID: 2761892838619137515, guid: 53e3f1b8d8567004dae240b09541d4fe, type: 3}
+  fiolePrefab: {fileID: 7148719553011284245, guid: e738cfe76e91a554388c0e6cc6a288fb, type: 3}
+  potion: {fileID: 0}
+--- !u!4 &366757241
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366757239}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &390414900
 GameObject:
   m_ObjectHideFlags: 0
@@ -2366,3 +2415,4 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 156015813}
   - {fileID: 1223654063}
+  - {fileID: 366757241}
