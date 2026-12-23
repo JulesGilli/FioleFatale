@@ -40,7 +40,7 @@ public class Potion : MonoBehaviour
             if (timerBoum < 0)
             {
                 timerBoum = recette.explosion;
-                Explosion(transform.position, 3.5f);
+                Explosion(transform.position, 4);
             }
         }
     }
