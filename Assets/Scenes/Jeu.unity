@@ -583,7 +583,15 @@ MonoBehaviour:
   foule: {fileID: 156015812}
   potionPrefab: {fileID: 2761892838619137515, guid: 53e3f1b8d8567004dae240b09541d4fe, type: 3}
   fiolePrefab: {fileID: 7148719553011284245, guid: e738cfe76e91a554388c0e6cc6a288fb, type: 3}
+  recettes:
+  - {fileID: 11400000, guid: 4c480263b049e054b851e0e795c0f070, type: 2}
+  - {fileID: 11400000, guid: dbadf233d1ce60f4f912bdb41c5858c0, type: 2}
+  - {fileID: 11400000, guid: 16ca666562ada774489e9873e6b97bc9, type: 2}
+  - {fileID: 11400000, guid: db447ee91d9555d4690afdf01adcbfa9, type: 2}
+  - {fileID: 11400000, guid: db2ea1c2c05b966479b0621b948a9656, type: 2}
+  - {fileID: 11400000, guid: 5d6171a828ecc0142bef2dfdf3038ade, type: 2}
   potion: {fileID: 0}
+  recette: {fileID: 0}
 --- !u!4 &366757241
 Transform:
   m_ObjectHideFlags: 0

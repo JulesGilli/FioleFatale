@@ -8,8 +8,10 @@ public class Jeu : MonoBehaviour
     public Foule foule;
     public Potion potionPrefab;
     public GameObject fiolePrefab;
+    public Recette[] recettes;
 
     [HideInInspector] public Potion potion;
+    [HideInInspector] public Recette recette;
 
     bool enCours;
     Vector3 derniereSouris;
@@ -19,8 +21,17 @@ public class Jeu : MonoBehaviour
         instance = this;
     }
 
+    void Start()
+    {
+        recette = recettes[0];
+    }
+
     void Update()
     {
+        // pour tester les potions, touches 1 a 6
+        for (int i = 0; i < recettes.Length; i++)
+            if (Input.GetKeyDown(KeyCode.Alpha1 + i)) recette = recettes[i];
+
         if (Input.GetMouseButtonDown(0) && !enCours) StartCoroutine(Lancer(Souris()));
     }
 
@@ -40,6 +51,7 @@ public class Jeu : MonoBehaviour
         if (potion != null) Destroy(potion.gameObject);
 
         GameObject fiole = Instantiate(fiolePrefab);
+        fiole.GetComponentInChildren<Renderer>().material.color = recette.couleur;
         float t = 0;
         while (t < 1)
         {
@@ -51,6 +63,7 @@ public class Jeu : MonoBehaviour
         Destroy(fiole);
         
         potion = Instantiate(potionPrefab, p, Quaternion.identity);
+        potion.recette = recette;
         enCours = false;
     }
 }

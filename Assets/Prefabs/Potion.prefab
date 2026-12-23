@@ -45,9 +45,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24a54c00e9357bd439e47061acf0f5cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Potion
-  vitesse: 6
-  rayon: 1.3
   corps: {fileID: 1053381934886975724}
+  recette: {fileID: 0}
+  flaquePrefab: {fileID: 2743251145652851330, guid: 1ab9693a8f6b3e84eb92c8549ed5bbb8, type: 3}
+  ondePrefab: {fileID: 4730557374988011403, guid: 8aec88e1d0a2c8444a6950fda344b87c, type: 3}
 --- !u!1 &3470448893059834271
 GameObject:
   m_ObjectHideFlags: 0
@@ -59,7 +60,6 @@ GameObject:
   - component: {fileID: 1053381934886975724}
   - component: {fileID: 1514003044254645465}
   - component: {fileID: 6647788654645559658}
-  - component: {fileID: 3828082431018999264}
   m_Layer: 0
   m_Name: Corps
   m_TagString: Untagged
@@ -139,24 +139,3 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &3828082431018999264
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3470448893059834271}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}

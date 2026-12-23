@@ -7,6 +7,7 @@ public class Habitant : MonoBehaviour
     public Transform jambeG, jambeD;
 
     [HideInInspector] public bool mort;
+    [HideInInspector] public float poison;
 
     Vector3 but;
     Vector3 vel;
@@ -30,6 +31,16 @@ public class Habitant : MonoBehaviour
         {
             Vole();
             return;
+        }
+
+        if (poison > 0)
+        {
+            poison -= Time.deltaTime;
+            if (poison <= 0)
+            {
+                Meurt(transform.position + Random.insideUnitSphere, 2);
+                return;
+            }
         }
 
         float v = vitesse;

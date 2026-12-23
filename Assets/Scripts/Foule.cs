@@ -36,13 +36,17 @@ public class Foule : MonoBehaviour
         habitants.Add(h);
     }
 
-    public void Touche(Vector3 centre, float rayon)
+    public void Touche(Vector3 centre, float rayon, Recette r)
     {
         foreach (Habitant h in habitants)
         {
             if (h == null || h.mort) continue;
             if (Vector3.Distance(h.transform.position, centre) > rayon) continue;
-            h.Meurt(centre, 8);
+            if (r.delai > 0)
+            {
+                if (h.poison <= 0) h.poison = r.delai;
+            }
+            else h.Meurt(centre, r.force);
         }
     }
 }
