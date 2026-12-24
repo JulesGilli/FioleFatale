@@ -9,10 +9,12 @@ public class Foule : MonoBehaviour
 
     float timer;
 
-    void Start()
+    public void Remplir()
     {
-        for (int i = 0; i < nombre; i++)
-            Spawn(Village.PointAuHasard());
+        foreach (Transform t in transform) Destroy(t.gameObject);
+        habitants.Clear();
+        nombre = 40 + 10 * Save.Foule;
+        for (int i = 0; i < nombre; i++) Spawn(Village.PointAuHasard());
     }
 
     void Update()

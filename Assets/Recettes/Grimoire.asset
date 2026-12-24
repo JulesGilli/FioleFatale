@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85f3685b3e8ac6c46b0385f2a1995111, type: 3}
+  m_Name: Grimoire
+  m_EditorClassIdentifier: Assembly-CSharp::Grimoire
+  potions:
+  - {fileID: 11400000, guid: 4c480263b049e054b851e0e795c0f070, type: 2}
+  - {fileID: 11400000, guid: dbadf233d1ce60f4f912bdb41c5858c0, type: 2}
+  - {fileID: 11400000, guid: 16ca666562ada774489e9873e6b97bc9, type: 2}
+  - {fileID: 11400000, guid: db447ee91d9555d4690afdf01adcbfa9, type: 2}
+  - {fileID: 11400000, guid: db2ea1c2c05b966479b0621b948a9656, type: 2}
+  - {fileID: 11400000, guid: 5d6171a828ecc0142bef2dfdf3038ade, type: 2}

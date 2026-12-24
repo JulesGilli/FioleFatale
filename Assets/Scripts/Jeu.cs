@@ -1,22 +1,29 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class Jeu : MonoBehaviour
 {
     public static Jeu instance;
-    public enum Etat { Visee, Chute, Partie, Fin }
+    public enum Etat { Chaudron, Visee, Chute, Partie, Fin }
 
     public Foule foule;
+    public Grimoire grimoire;
     public Potion potionPrefab;
     public GameObject fiolePrefab;
-    public Recette[] recettes;
     public float duree = 30;
+
+    [Header("shop")]
+    public int prixSablier = 60;
+    public int prixFoule = 80;
+    public int niveauMax = 4;
 
     [HideInInspector] public Potion potion;
     [HideInInspector] public Recette recette;
     [HideInInspector] public Etat etat;
     [HideInInspector] public float reste;
     [HideInInspector] public int touches, gain;
+    [HideInInspector] public bool nouvelle, record;
 
     Vector3 derniereSouris;
 
@@ -27,20 +34,13 @@ public class Jeu : MonoBehaviour
 
     void Start()
     {
-        recette = recettes[0];
+        Recommencer();
     }
 
     void Update()
     {
-        // pour tester les potions, touches 1 a 6
-        for (int i = 0; i < recettes.Length; i++)
-            if (Input.GetKeyDown(KeyCode.Alpha1 + i)) recette = recettes[i];
-
-        if (Input.GetMouseButtonDown(0))
-        {
-            if (etat == Etat.Visee) StartCoroutine(Lancer(Souris()));
-            else if (etat == Etat.Fin) Recommencer();
-        }
+        if (etat == Etat.Visee && Input.GetMouseButtonDown(0) && !EventSystem.current.IsPointerOverGameObject())
+            StartCoroutine(Lancer(Souris()));
 
         if (etat != Etat.Partie) return;
         reste -= Time.deltaTime;
@@ -54,6 +54,12 @@ public class Jeu : MonoBehaviour
         Plane sol = new Plane(Vector3.up, Vector3.zero);
         if (sol.Raycast(ray, out float d)) derniereSouris = ray.GetPoint(d);
         return derniereSouris;
+    }
+
+    public void Preparer(Recette r)
+    {
+        recette = r;
+        etat = Etat.Visee;
     }
 
     IEnumerator Lancer(Vector3 p)
@@ -76,7 +82,7 @@ public class Jeu : MonoBehaviour
         potion = Instantiate(potionPrefab, p, Quaternion.identity);
         potion.recette = recette;
         touches = 0;
-        reste = duree;
+        reste = duree + 5 * Save.Sablier;
         etat = Etat.Partie;
     }
 
@@ -89,14 +95,41 @@ public class Jeu : MonoBehaviour
     void Finir()
     {
         etat = Etat.Fin;
+        int ancien = Save.Record(recette);
+        nouvelle = ancien < 0;
+        record = touches > ancien;
+        if (record) Save.SetRecord(recette, touches);
+
         gain = touches;
+        if (nouvelle) gain *= 2;
         Save.Or += gain;
+        Debug.Log("gain " + gain);
+        PlayerPrefs.Save();
     }
 
     public void Recommencer()
     {
         if (potion != null) Destroy(potion.gameObject);
         foreach (Flaque f in FindObjectsByType<Flaque>(FindObjectsSortMode.None)) Destroy(f.gameObject);
-        etat = Etat.Visee;
+        foule.Remplir();
+        etat = Etat.Chaudron;
+    }
+
+    public int PrixSablier() { return prixSablier * (Save.Sablier + 1); }
+    public int PrixFoule() { return prixFoule * (Save.Foule + 1); }
+
+    public void AcheterSablier()
+    {
+        if (Save.Sablier >= niveauMax || Save.Or < PrixSablier()) return;
+        Save.Or -= PrixSablier();
+        Save.Sablier++;
+    }
+
+    public void AcheterFoule()
+    {
+        if (Save.Foule >= niveauMax || Save.Or < PrixFoule()) return;
+        Save.Or -= PrixFoule();
+        Save.Foule++;
+        foule.nombre += 10;
     }
 }
