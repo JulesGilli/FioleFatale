@@ -18,6 +18,7 @@ public class Potion : MonoBehaviour
 
     void Update()
     {
+        if (Jeu.instance.etat != Jeu.Etat.Partie) return;
         float rayon = recette.rayon;
 
         //transform.position = Jeu.instance.Souris();

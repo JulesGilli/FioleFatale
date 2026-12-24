@@ -22,7 +22,7 @@ public class Foule : MonoBehaviour
         // les nouveaux arrivent par la route
         // TODO les faire sortir des maisons
         timer += Time.deltaTime;
-        if (habitants.Count < nombre && timer > 1)
+        if (habitants.Count < nombre && timer > .6f)
         {
             timer = 0;
             float x = Random.value < .5f ? -Village.X : Village.X;

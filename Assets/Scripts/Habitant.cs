@@ -45,10 +45,10 @@ public class Habitant : MonoBehaviour
 
         float v = vitesse;
         Potion potion = Jeu.instance.potion;
-        if (potion != null)
+        if (potion != null && Jeu.instance.etat == Jeu.Etat.Partie)
         {
             Vector3 d = transform.position - potion.transform.position;
-            if (d.magnitude < 4)
+            if (d.magnitude < 5)
             {
                 peur = 1.2f;
                 but = transform.position + d.normalized * 5;
@@ -78,6 +78,7 @@ public class Habitant : MonoBehaviour
         dir.y = 0;
         vel = dir.normalized * force + Vector3.up * (force * .9f + 3);
         tour = Random.Range(300, 700);
+        Jeu.instance.Touche();
         Destroy(gameObject, 3);
     }
 
