@@ -93,6 +93,7 @@ public class UIJeu : MonoBehaviour
     public void Dose(int i)
     {
         if (liste.Count < 2) liste.Add((Ingredient)i);
+        SFX.Play("ingredient");
     }
 
     public void Vider()

@@ -61,6 +61,7 @@ public class Potion : MonoBehaviour
     {
         Onde o = Instantiate(ondePrefab, p + Vector3.up * .12f, ondePrefab.transform.rotation);
         o.rayon = rayon;
+        SFX.Play("boum");
         Jeu.instance.foule.Touche(p, rayon, recette);
     }
 }

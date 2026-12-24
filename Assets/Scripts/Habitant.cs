@@ -79,6 +79,7 @@ public class Habitant : MonoBehaviour
         vel = dir.normalized * force + Vector3.up * (force * .9f + 3);
         tour = Random.Range(300, 700);
         Jeu.instance.Touche();
+        SFX.Touche();
         Destroy(gameObject, 3);
     }
 

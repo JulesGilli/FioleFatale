@@ -43,6 +43,7 @@ public class Jeu : MonoBehaviour
             StartCoroutine(Lancer(Souris()));
 
         if (etat != Etat.Partie) return;
+        if (reste < 5 && Mathf.Ceil(reste) != Mathf.Ceil(reste - Time.deltaTime)) SFX.Play("tic");
         reste -= Time.deltaTime;
         if (reste <= 0) Finir();
     }
@@ -66,6 +67,7 @@ public class Jeu : MonoBehaviour
     {
         p = Village.instance.Evite(p, .5f);
         etat = Etat.Chute;
+        SFX.Play("lance");
 
         GameObject fiole = Instantiate(fiolePrefab);
         fiole.GetComponentInChildren<Renderer>().material.color = recette.couleur;
@@ -79,6 +81,8 @@ public class Jeu : MonoBehaviour
         }
         Destroy(fiole);
         
+        SFX.Play("verre");
+        SFX.Play("splat");
         potion = Instantiate(potionPrefab, p, Quaternion.identity);
         potion.recette = recette;
         touches = 0;
@@ -95,6 +99,7 @@ public class Jeu : MonoBehaviour
     void Finir()
     {
         etat = Etat.Fin;
+        SFX.Play("resultat");
         int ancien = Save.Record(recette);
         nouvelle = ancien < 0;
         record = touches > ancien;
@@ -123,6 +128,7 @@ public class Jeu : MonoBehaviour
         if (Save.Sablier >= niveauMax || Save.Or < PrixSablier()) return;
         Save.Or -= PrixSablier();
         Save.Sablier++;
+        SFX.Play("achat");
     }
 
     public void AcheterFoule()
@@ -131,5 +137,6 @@ public class Jeu : MonoBehaviour
         Save.Or -= PrixFoule();
         Save.Foule++;
         foule.nombre += 10;
+        SFX.Play("achat");
     }
 }

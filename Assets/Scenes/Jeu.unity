@@ -193,6 +193,7 @@ GameObject:
   - component: {fileID: 65190005}
   - component: {fileID: 65190004}
   - component: {fileID: 65190006}
+  - component: {fileID: 65190007}
   m_Layer: 5
   m_Name: Lancer
   m_TagString: Untagged
@@ -314,6 +315,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &65190007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 65190002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc66cbb3cf891524cb4b4b4583d002b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bouton
 --- !u!1 &70870621
 GameObject:
   m_ObjectHideFlags: 0
@@ -481,6 +494,7 @@ GameObject:
   - component: {fileID: 84680141}
   - component: {fileID: 84680140}
   - component: {fileID: 84680142}
+  - component: {fileID: 84680143}
   m_Layer: 5
   m_Name: Sablier
   m_TagString: Untagged
@@ -602,6 +616,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &84680143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 84680138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc66cbb3cf891524cb4b4b4583d002b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bouton
 --- !u!1 &156015811
 GameObject:
   m_ObjectHideFlags: 0
@@ -1644,6 +1670,7 @@ GameObject:
   - component: {fileID: 513546423}
   - component: {fileID: 513546422}
   - component: {fileID: 513546421}
+  - component: {fileID: 513546424}
   m_Layer: 5
   m_Name: Continuer
   m_TagString: Untagged
@@ -1765,6 +1792,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 513546419}
   m_CullTransparentMesh: 1
+--- !u!114 &513546424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513546419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc66cbb3cf891524cb4b4b4583d002b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bouton
 --- !u!1001 &546632618
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2736,6 +2775,7 @@ GameObject:
   - component: {fileID: 1039269265}
   - component: {fileID: 1039269264}
   - component: {fileID: 1039269263}
+  - component: {fileID: 1039269266}
   m_Layer: 5
   m_Name: Magma
   m_TagString: Untagged
@@ -2857,6 +2897,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1039269261}
   m_CullTransparentMesh: 1
+--- !u!114 &1039269266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1039269261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc66cbb3cf891524cb4b4b4583d002b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bouton
 --- !u!1001 &1040778218
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3105,6 +3157,7 @@ GameObject:
   - component: {fileID: 1161119651}
   - component: {fileID: 1161119650}
   - component: {fileID: 1161119649}
+  - component: {fileID: 1161119652}
   m_Layer: 5
   m_Name: Eau
   m_TagString: Untagged
@@ -3226,6 +3279,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1161119647}
   m_CullTransparentMesh: 1
+--- !u!114 &1161119652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1161119647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc66cbb3cf891524cb4b4b4583d002b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bouton
 --- !u!1 &1191753037
 GameObject:
   m_ObjectHideFlags: 0
@@ -3973,6 +4038,7 @@ GameObject:
   - component: {fileID: 1597093528}
   - component: {fileID: 1597093527}
   - component: {fileID: 1597093526}
+  - component: {fileID: 1597093529}
   m_Layer: 5
   m_Name: Poison
   m_TagString: Untagged
@@ -4094,6 +4160,206 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1597093524}
   m_CullTransparentMesh: 1
+--- !u!114 &1597093529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1597093524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc66cbb3cf891524cb4b4b4583d002b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bouton
+--- !u!1 &1614412053
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1614412056}
+  - component: {fileID: 1614412055}
+  - component: {fileID: 1614412054}
+  m_Layer: 0
+  m_Name: SFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1614412054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614412053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f894d02acc43bc5428c691f838bb4781, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SFX
+  sons:
+  - nom: clic
+    clip: {fileID: 8300000, guid: 3db6247554a5af34a83a9d80852b81c9, type: 3}
+    volume: 0.5
+  - nom: ingredient
+    clip: {fileID: 8300000, guid: c611dbdb3d21dba49bc469420eeb7cac, type: 3}
+    volume: 0.8
+  - nom: achat
+    clip: {fileID: 8300000, guid: 24f15d8c5dd47634bab5d9569588a1a5, type: 3}
+    volume: 0.8
+  - nom: lance
+    clip: {fileID: 8300000, guid: d6685974fcf66224f9015a7ec69dddad, type: 3}
+    volume: 0.7
+  - nom: verre
+    clip: {fileID: 8300000, guid: ce37c7b5f76b04049b95ee0b0e6b6fc9, type: 3}
+    volume: 0.9
+  - nom: splat
+    clip: {fileID: 8300000, guid: 6606cce11c9d84b4881c31b6e304eeae, type: 3}
+    volume: 0.8
+  - nom: choc1
+    clip: {fileID: 8300000, guid: 2bcfbdfcb19580e43ab20fd372be5657, type: 3}
+    volume: 0.4
+  - nom: choc2
+    clip: {fileID: 8300000, guid: 1e61dc68d04565d4d818705d89b7def8, type: 3}
+    volume: 0.4
+  - nom: choc3
+    clip: {fileID: 8300000, guid: 4d19b23250f469d4fbf3b0b47b3ae572, type: 3}
+    volume: 0.4
+  - nom: cri1
+    clip: {fileID: 8300000, guid: e5bd812da19f9ff4bbd135532350b433, type: 3}
+    volume: 0.4
+  - nom: cri2
+    clip: {fileID: 8300000, guid: 363274b39c2b25d459e36c086a83b417, type: 3}
+    volume: 0.4
+  - nom: cri3
+    clip: {fileID: 8300000, guid: e2213fc70255b8f4f8b8d3379a0a5f8a, type: 3}
+    volume: 0.4
+  - nom: boum
+    clip: {fileID: 8300000, guid: f418da577b887f24b89e6bf41e735ca6, type: 3}
+    volume: 0.6
+  - nom: tic
+    clip: {fileID: 8300000, guid: 2575a473f212e9b4f81568d9925204b3, type: 3}
+    volume: 0.7
+  - nom: resultat
+    clip: {fileID: 8300000, guid: 63b18f02b107ec445986ff0a1a33adc0, type: 3}
+    volume: 0.8
+--- !u!82 &1614412055
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614412053}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1614412056
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614412053}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1631508829
 GameObject:
   m_ObjectHideFlags: 0
@@ -4263,7 +4529,7 @@ MonoBehaviour:
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 48
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -4407,6 +4673,7 @@ GameObject:
   - component: {fileID: 1730014015}
   - component: {fileID: 1730014014}
   - component: {fileID: 1730014013}
+  - component: {fileID: 1730014017}
   m_Layer: 5
   m_Name: Foule
   m_TagString: Untagged
@@ -4528,6 +4795,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -33}
   m_SizeDelta: {x: 190, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1730014017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730014012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc66cbb3cf891524cb4b4b4583d002b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bouton
 --- !u!1001 &1733629635
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4901,6 +5180,7 @@ GameObject:
   - component: {fileID: 1962449819}
   - component: {fileID: 1962449818}
   - component: {fileID: 1962449817}
+  - component: {fileID: 1962449820}
   m_Layer: 5
   m_Name: Vider
   m_TagString: Untagged
@@ -5022,6 +5302,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1962449815}
   m_CullTransparentMesh: 1
+--- !u!114 &1962449820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962449815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc66cbb3cf891524cb4b4b4583d002b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bouton
 --- !u!1 &1986753687
 GameObject:
   m_ObjectHideFlags: 0
@@ -5742,3 +6034,4 @@ SceneRoots:
   - {fileID: 366757241}
   - {fileID: 920387297}
   - {fileID: 559333853}
+  - {fileID: 1614412056}
