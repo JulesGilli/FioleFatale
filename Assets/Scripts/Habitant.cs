@@ -106,6 +106,13 @@ public class Habitant : MonoBehaviour
         tete.localRotation = Quaternion.Euler(0, 0, angle * .12f);
     }
 
+    public void Panique()
+    {
+        peur = 2;
+        Vector2 r = Random.insideUnitCircle.normalized * 6;
+        but = transform.position + new Vector3(r.x, 0, r.y);
+    }
+
     public void Meurt(Vector3 depuis, float force)
     {
         if (mort) return;

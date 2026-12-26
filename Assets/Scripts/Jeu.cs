@@ -22,7 +22,7 @@ public class Jeu : MonoBehaviour
     [HideInInspector] public Recette recette;
     [HideInInspector] public Etat etat;
     [HideInInspector] public float reste;
-    [HideInInspector] public int touches, gain;
+    [HideInInspector] public int touches, cassees, gain;
     [HideInInspector] public bool nouvelle, record;
 
     Vector3 derniereSouris;
@@ -86,6 +86,7 @@ public class Jeu : MonoBehaviour
         potion = Instantiate(potionPrefab, p, Quaternion.identity);
         potion.recette = recette;
         touches = 0;
+        cassees = 0;
         reste = duree + 5 * Save.Sablier;
         etat = Etat.Partie;
     }
@@ -105,7 +106,7 @@ public class Jeu : MonoBehaviour
         record = touches > ancien;
         if (record) Save.SetRecord(recette, touches);
 
-        gain = touches;
+        gain = touches + cassees * 3;
         if (nouvelle) gain *= 2;
         Save.Or += gain;
         Debug.Log("gain " + gain);
@@ -116,6 +117,7 @@ public class Jeu : MonoBehaviour
     {
         if (potion != null) Destroy(potion.gameObject);
         foreach (Flaque f in FindObjectsByType<Flaque>(FindObjectsSortMode.None)) Destroy(f.gameObject);
+        Village.instance.Reparer();
         foule.Remplir();
         etat = Etat.Chaudron;
     }

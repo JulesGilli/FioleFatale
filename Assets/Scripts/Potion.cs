@@ -33,6 +33,7 @@ public class Potion : MonoBehaviour
         corps.localPosition = Vector3.up * rayon * .55f;
 
         Jeu.instance.foule.Touche(transform.position, rayon, recette);
+        Village.instance.Frapper(transform.position, rayon * .5f + .1f, recette.casse * Time.deltaTime);
 
         if (recette.flaque > 0) Flaques();
         if (recette.explosion > 0)
@@ -63,5 +64,6 @@ public class Potion : MonoBehaviour
         o.rayon = rayon;
         SFX.Play("boum");
         Jeu.instance.foule.Touche(p, rayon, recette);
+        Village.instance.Frapper(p, rayon * .5f, rayon * 2);
     }
 }

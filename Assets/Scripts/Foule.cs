@@ -22,7 +22,6 @@ public class Foule : MonoBehaviour
         habitants.RemoveAll(h => h == null || h.mort);
 
         // les nouveaux arrivent par la route
-        // TODO les faire sortir des maisons
         timer += Time.deltaTime;
         if (habitants.Count < nombre && timer > .6f)
         {
@@ -32,10 +31,22 @@ public class Foule : MonoBehaviour
         }
     }
 
-    void Spawn(Vector3 p)
+    Habitant Spawn(Vector3 p)
     {
         Habitant h = Instantiate(prefab, Village.instance.Evite(p, .3f), Quaternion.identity, transform);
         habitants.Add(h);
+        return h;
+    }
+
+    // les gens qui sortent d'une maison cassée
+    public void Sortir(Vector3 p)
+    {
+        int n = Random.Range(2, 4);
+        for (int i = 0; i < n; i++)
+        {
+            Vector2 r = Random.insideUnitCircle;
+            Spawn(p + new Vector3(r.x, 0, r.y)).Panique();
+        }
     }
 
     public void Touche(Vector3 centre, float rayon, Recette r)

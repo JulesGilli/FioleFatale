@@ -19,6 +19,7 @@ MonoBehaviour:
   vitesse: 6
   rayon: 1.2
   force: 4
+  casse: 14
   delai: 0
   flaque: 2.5
   explosion: 0

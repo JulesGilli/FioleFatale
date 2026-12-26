@@ -13,11 +13,11 @@ public class UIJeu : MonoBehaviour
 
     [Header("partie")]
     public Text touches;
-    public Text temps, potion;
+    public Text maisons, temps, potion;
 
     [Header("fin")]
     public Text finPotion;
-    public Text finTouches, finMot, finOr;
+    public Text finTouches, finMot, finMaisons, finOr;
 
     List<Ingredient> liste = new List<Ingredient>();
     Jeu jeu;
@@ -73,6 +73,7 @@ public class UIJeu : MonoBehaviour
     void UpdatePartie()
     {
         touches.text = "Touchés : " + jeu.touches;
+        maisons.text = "Maisons : " + jeu.cassees;
         potion.text = jeu.recette.nom;
         temps.text = Mathf.CeilToInt(jeu.reste).ToString();
     }
@@ -81,6 +82,7 @@ public class UIJeu : MonoBehaviour
     {
         finPotion.text = jeu.recette.nom;
         finTouches.text = jeu.touches.ToString();
+        finMaisons.text = "Maisons cassées : " + jeu.cassees;
         finOr.text = "+" + jeu.gain + " or";
 
         finMot.text = "";
