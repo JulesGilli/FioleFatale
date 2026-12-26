@@ -32,7 +32,6 @@ public class Maison : MonoBehaviour
     void Casser(Vector3 depuis)
     {
         cassee = true;
-        Debug.Log("casse " + name);
         debout.SetActive(false);
         ruine.SetActive(true);
         Jeu.instance.cassees++;

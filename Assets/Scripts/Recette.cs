@@ -16,4 +16,5 @@ public class Recette : ScriptableObject
     public float delai; // poison, en secondes
     public float flaque; // duree de vie des flaques, 0 = pas de flaque
     public float explosion; // temps entre 2 explosions
+    public bool roule;
 }

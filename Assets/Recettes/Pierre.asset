@@ -16,10 +16,11 @@ MonoBehaviour:
   a: 0
   b: 2
   couleur: {r: 0.53333336, g: 0.5529412, b: 0.5647059, a: 1}
-  vitesse: 8.5
+  vitesse: 11
   rayon: 1.1
   force: 12
   casse: 30
   delai: 0
   flaque: 0
   explosion: 0
+  roule: 1

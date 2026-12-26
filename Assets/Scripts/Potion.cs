@@ -24,16 +24,19 @@ public class Potion : MonoBehaviour
         //transform.position = Jeu.instance.Souris();
         Vector3 d = Jeu.instance.Souris() - transform.position;
         Vector3 voulu = Vector3.ClampMagnitude(d * 2, 1) * recette.vitesse;
-        vel = Vector3.Lerp(vel, voulu, 5 * Time.deltaTime);
+        vel = Vector3.Lerp(vel, voulu, (recette.roule ? 3 : 5) * Time.deltaTime);
+        Vector3 avant = transform.position;
         transform.position = Village.instance.Evite(transform.position + vel * Time.deltaTime, rayon * .5f);
 
-        // petit rebond
-        float s = 1 + Mathf.Sin(Time.time * 9) * .08f;
-        corps.localScale = new Vector3(rayon * 2 / s, rayon * 1.4f * s, rayon * 2 / s);
-        corps.localPosition = Vector3.up * rayon * .55f;
+        if (recette.roule) Rouler(transform.position - avant);
+        else Rebondir();
 
         Jeu.instance.foule.Touche(transform.position, rayon, recette);
-        Village.instance.Frapper(transform.position, rayon * .5f + .1f, recette.casse * Time.deltaTime);
+        float degats = recette.casse;
+        if (recette.roule) degats *= Mathf.Clamp(vel.magnitude / recette.vitesse, .5f, 1);
+        Village.instance.Frapper(transform.position, rayon * .5f + .1f, degats * Time.deltaTime);
+        // si elle tape un mur elle perd son elan
+        if (recette.roule) vel = Vector3.Lerp(vel, (transform.position - avant) / Time.deltaTime, 10 * Time.deltaTime);
 
         if (recette.flaque > 0) Flaques();
         if (recette.explosion > 0)
@@ -45,6 +48,22 @@ public class Potion : MonoBehaviour
                 Explosion(transform.position, 4);
             }
         }
+    }
+
+    void Rebondir()
+    {
+        float s = 1 + Mathf.Sin(Time.time * 9) * .08f;
+        float r = recette.rayon;
+        corps.localScale = new Vector3(r * 2 / s, r * 1.4f * s, r * 2 / s);
+        corps.localPosition = Vector3.up * r * .55f;
+    }
+
+    void Rouler(Vector3 pas)
+    {
+        float r = recette.rayon;
+        corps.localPosition = Vector3.up * r;
+        corps.localScale = Vector3.one * r * 2;
+        corps.Rotate(new Vector3(pas.z, 0, -pas.x), pas.magnitude / r * Mathf.Rad2Deg, Space.World);
     }
 
     void Flaques()
