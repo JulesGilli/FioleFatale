@@ -5,6 +5,7 @@ public class Potion : MonoBehaviour
     public Transform corps;
     public Recette recette;
     public Flaque flaquePrefab;
+    public Bombe bombePrefab;
     public Onde ondePrefab;
 
     Vector3 vel;
@@ -39,15 +40,7 @@ public class Potion : MonoBehaviour
         if (recette.roule) vel = Vector3.Lerp(vel, (transform.position - avant) / Time.deltaTime, 10 * Time.deltaTime);
 
         if (recette.flaque > 0) Flaques();
-        if (recette.explosion > 0)
-        {
-            timerBoum -= Time.deltaTime;
-            if (timerBoum < 0)
-            {
-                timerBoum = recette.explosion;
-                Explosion(transform.position, 4);
-            }
-        }
+        if (recette.explosion > 0) Volcan();
     }
 
     void Rebondir()
@@ -77,7 +70,20 @@ public class Potion : MonoBehaviour
         f.recette = recette;
     }
 
-    void Explosion(Vector3 p, float rayon)
+    void Volcan()
+    {
+        timerBoum -= Time.deltaTime;
+        if (timerBoum > 0) return;
+        timerBoum = recette.explosion;
+        for (int i = 0; i < 5; i++)
+        {
+            Vector2 r = Random.insideUnitCircle.normalized * Random.Range(2f, 4.5f);
+            Bombe b = Instantiate(bombePrefab, transform.position + Vector3.up * recette.rayon * 1.4f, Quaternion.identity);
+            b.vel = new Vector3(r.x, Random.Range(7f, 10f), r.y);
+        }
+    }
+
+    public void Explosion(Vector3 p, float rayon)
     {
         Onde o = Instantiate(ondePrefab, p + Vector3.up * .12f, ondePrefab.transform.rotation);
         o.rayon = rayon;

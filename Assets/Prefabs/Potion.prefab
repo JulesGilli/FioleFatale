@@ -48,6 +48,7 @@ MonoBehaviour:
   corps: {fileID: 1053381934886975724}
   recette: {fileID: 0}
   flaquePrefab: {fileID: 2743251145652851330, guid: 1ab9693a8f6b3e84eb92c8549ed5bbb8, type: 3}
+  bombePrefab: {fileID: 4283662020824599534, guid: 546d0b8657f68d54aa0a0b4171eadbd7, type: 3}
   ondePrefab: {fileID: 4730557374988011403, guid: 8aec88e1d0a2c8444a6950fda344b87c, type: 3}
 --- !u!1 &3470448893059834271
 GameObject:
