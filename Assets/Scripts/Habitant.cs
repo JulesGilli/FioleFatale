@@ -4,7 +4,12 @@ public class Habitant : MonoBehaviour
 {
     public float vitesse = 1.6f;
     public float vitesseFuite = 3.6f;
-    public Transform jambeG, jambeD;
+    public Transform tete, brasG, brasD, jambeG, jambeD;
+
+    [Header("habits")]
+    public GameObject cheveuxCourts, cheveuxLongs, chapeau, casquette, toque, fourche, panier;
+    public Material chemise, pantalon;
+    public Color[] chemises, pantalons;
 
     [HideInInspector] public bool mort;
     [HideInInspector] public float poison;
@@ -18,11 +23,37 @@ public class Habitant : MonoBehaviour
     {
         pas = Random.value * 10;
         NouveauBut();
+        Habille();
     }
 
     void NouveauBut()
     {
         but = Village.PointAuHasard();
+    }
+
+    void Habille()
+    {
+        float r = Random.value;
+        GameObject coiffe = cheveuxCourts;
+        if (r > .35f) coiffe = cheveuxLongs;
+        if (r > .65f) coiffe = chapeau;
+        if (r > .8f) coiffe = casquette;
+        if (r > .92f) coiffe = toque;
+
+        cheveuxCourts.SetActive(false);
+        cheveuxLongs.SetActive(false);
+        chapeau.SetActive(false);
+        casquette.SetActive(false);
+        toque.SetActive(false);
+        coiffe.SetActive(true);
+
+        fourche.SetActive((coiffe == cheveuxCourts || coiffe == chapeau) && Random.value < .3f);
+        panier.SetActive(coiffe == cheveuxLongs && Random.value < .4f);
+
+        // les boulangers sont toujours en blanc
+        Color c = coiffe == toque ? new Color(.96f, .91f, .81f) : chemises[Random.Range(0, chemises.Length)];
+        Utils.Teinte(gameObject, chemise, c);
+        Utils.Teinte(gameObject, pantalon, pantalons[Random.Range(0, pantalons.Length)]);
     }
 
     void Update()
@@ -68,6 +99,11 @@ public class Habitant : MonoBehaviour
         float angle = Mathf.Sin(pas) * 35;
         jambeG.localRotation = Quaternion.Euler(angle, 0, 0);
         jambeD.localRotation = Quaternion.Euler(-angle, 0, 0);
+        // bras en l'air quand il panique
+        float bras = peur > 0 ? -160 : 0;
+        brasG.localRotation = Quaternion.Euler(bras - angle * .7f, 0, 0);
+        brasD.localRotation = Quaternion.Euler(bras + angle * .7f, 0, 0);
+        tete.localRotation = Quaternion.Euler(0, 0, angle * .12f);
     }
 
     public void Meurt(Vector3 depuis, float force)
