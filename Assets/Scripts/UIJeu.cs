@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,7 +19,6 @@ public class UIJeu : MonoBehaviour
     public Text finPotion;
     public Text finTouches, finMot, finMaisons, finOr;
 
-    List<Ingredient> liste = new List<Ingredient>();
     Jeu jeu;
 
     void Start()
@@ -52,8 +50,8 @@ public class UIJeu : MonoBehaviour
         t = foule.GetComponentInChildren<Text>();
         t.text = "Foule +10  " + (Save.Foule < jeu.niveauMax ? jeu.PrixFoule() + " or" : "max");
 
-        doses.text = string.Join(" + ", liste);
-        Recette r = liste.Count == 2 ? jeu.grimoire.Trouve(liste[0], liste[1]) : null;
+        doses.text = string.Join(" + ", jeu.chaudron.doses);
+        Recette r = jeu.chaudron.Melange();
         lancer.gameObject.SetActive(r != null);
         melange.text = "...";
         infos.text = "";
@@ -94,21 +92,6 @@ public class UIJeu : MonoBehaviour
 
 
     // boutons
-    public void Dose(int i)
-    {
-        if (liste.Count < 2) liste.Add((Ingredient)i);
-        SFX.Play("ingredient");
-    }
-
-    public void Vider()
-    {
-        liste.Clear();
-    }
-
-    public void Lancer()
-    {
-        jeu.Preparer(jeu.grimoire.Trouve(liste[0], liste[1]));
-        liste.Clear();
-    }
+    public void Lancer() { jeu.Preparer(jeu.chaudron.Melange()); }
     public void Quitter() { Application.Quit(); }
 }

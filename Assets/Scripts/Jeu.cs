@@ -8,6 +8,7 @@ public class Jeu : MonoBehaviour
     public enum Etat { Titre, Chaudron, Visee, Chute, Partie, Fin }
 
     public Foule foule;
+    public Chaudron chaudron;
     public CameraJeu cam;
     public Grimoire grimoire;
     public Potion potionPrefab;
@@ -69,13 +70,15 @@ public class Jeu : MonoBehaviour
     public void Jouer()
     {
         etat = Etat.Chaudron;
-        cam.Aller(cam.vueVillage);
+        cam.Aller(cam.vueChaudron);
     }
 
     public void Preparer(Recette r)
     {
         recette = r;
         etat = Etat.Visee;
+        chaudron.Vider();
+        cam.Aller(cam.vueVillage);
     }
 
     IEnumerator Lancer(Vector3 p)
@@ -124,7 +127,6 @@ public class Jeu : MonoBehaviour
         gain = touches + cassees * 3;
         if (nouvelle) gain *= 2;
         Save.Or += gain;
-        Debug.Log("gain " + gain);
         PlayerPrefs.Save();
     }
 

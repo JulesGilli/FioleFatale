@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CameraJeu : MonoBehaviour
 {
-    public Transform vueTitre, vueVillage;
+    public Transform vueTitre, vueChaudron, vueVillage;
     public float vitesse = 4;
 
     Transform vue;
