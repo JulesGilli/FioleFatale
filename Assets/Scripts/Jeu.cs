@@ -5,9 +5,10 @@ using UnityEngine.EventSystems;
 public class Jeu : MonoBehaviour
 {
     public static Jeu instance;
-    public enum Etat { Chaudron, Visee, Chute, Partie, Fin }
+    public enum Etat { Titre, Chaudron, Visee, Chute, Partie, Fin }
 
     public Foule foule;
+    public CameraJeu cam;
     public Grimoire grimoire;
     public Potion potionPrefab;
     public GameObject fiolePrefab;
@@ -34,7 +35,8 @@ public class Jeu : MonoBehaviour
 
     void Start()
     {
-        Recommencer();
+        Titre();
+        cam.AllerDirect();
     }
 
     void Update()
@@ -55,6 +57,19 @@ public class Jeu : MonoBehaviour
         Plane sol = new Plane(Vector3.up, Vector3.zero);
         if (sol.Raycast(ray, out float d)) derniereSouris = ray.GetPoint(d);
         return derniereSouris;
+    }
+
+    public void Titre()
+    {
+        Recommencer();
+        etat = Etat.Titre;
+        cam.Aller(cam.vueTitre);
+    }
+
+    public void Jouer()
+    {
+        etat = Etat.Chaudron;
+        cam.Aller(cam.vueVillage);
     }
 
     public void Preparer(Recette r)
@@ -119,7 +134,7 @@ public class Jeu : MonoBehaviour
         foreach (Flaque f in FindObjectsByType<Flaque>(FindObjectsSortMode.None)) Destroy(f.gameObject);
         Village.instance.Reparer();
         foule.Remplir();
-        etat = Etat.Chaudron;
+        Jouer();
     }
 
     public int PrixSablier() { return prixSablier * (Save.Sablier + 1); }

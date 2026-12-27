@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class UIJeu : MonoBehaviour
 {
+    public GameObject titre;
     public GameObject chaudron, visee, partie, fin;
 
     [Header("chaudron")]
@@ -29,6 +30,7 @@ public class UIJeu : MonoBehaviour
 
     void Update()
     {
+        titre.SetActive(jeu.etat == Jeu.Etat.Titre);
         chaudron.SetActive(jeu.etat == Jeu.Etat.Chaudron);
         visee.SetActive(jeu.etat == Jeu.Etat.Visee);
         partie.SetActive(jeu.etat == Jeu.Etat.Partie);
@@ -108,4 +110,5 @@ public class UIJeu : MonoBehaviour
         jeu.Preparer(jeu.grimoire.Trouve(liste[0], liste[1]));
         liste.Clear();
     }
+    public void Quitter() { Application.Quit(); }
 }
