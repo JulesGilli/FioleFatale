@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class Bocal : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class Bocal : MonoBehaviour
 
     void OnMouseDown()
     {
+        if (EventSystem.current.IsPointerOverGameObject()) return; // bouton devant
         if (Jeu.instance.etat != Jeu.Etat.Chaudron) return;
         if (Jeu.instance.livreOuvert) return;
         Jeu.instance.chaudron.Ajouter(this);

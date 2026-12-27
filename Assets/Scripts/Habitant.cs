@@ -22,7 +22,7 @@ public class Habitant : MonoBehaviour
     void Start()
     {
         pas = Random.value * 10;
-        NouveauBut();
+        if (peur <= 0) NouveauBut();
         Habille();
     }
 
