@@ -26,6 +26,7 @@ public class Jeu : MonoBehaviour
     [HideInInspector] public float reste;
     [HideInInspector] public int touches, cassees, gain;
     [HideInInspector] public bool nouvelle, record;
+    [HideInInspector] public bool livreOuvert;
 
     Vector3 derniereSouris;
 
@@ -77,6 +78,7 @@ public class Jeu : MonoBehaviour
     {
         recette = r;
         etat = Etat.Visee;
+        livreOuvert = false;
         chaudron.Vider();
         cam.Aller(cam.vueVillage);
     }

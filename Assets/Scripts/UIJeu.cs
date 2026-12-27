@@ -4,12 +4,16 @@ using UnityEngine.UI;
 public class UIJeu : MonoBehaviour
 {
     public GameObject titre;
-    public GameObject chaudron, visee, partie, fin;
+    public GameObject chaudron, grimoire, visee, partie, fin;
 
     [Header("chaudron")]
     public Text or;
     public Text melange, doses, infos;
     public Button lancer, sablier, foule;
+
+    [Header("grimoire")]
+    public Text trouvees;
+    public Text[] noms, details;
 
     [Header("partie")]
     public Text touches;
@@ -29,12 +33,14 @@ public class UIJeu : MonoBehaviour
     void Update()
     {
         titre.SetActive(jeu.etat == Jeu.Etat.Titre);
-        chaudron.SetActive(jeu.etat == Jeu.Etat.Chaudron);
+        chaudron.SetActive(jeu.etat == Jeu.Etat.Chaudron && !jeu.livreOuvert);
+        grimoire.SetActive(jeu.etat == Jeu.Etat.Chaudron && jeu.livreOuvert);
         visee.SetActive(jeu.etat == Jeu.Etat.Visee);
         partie.SetActive(jeu.etat == Jeu.Etat.Partie);
         fin.SetActive(jeu.etat == Jeu.Etat.Fin);
 
         if (chaudron.activeSelf) UpdateChaudron();
+        if (grimoire.activeSelf) UpdateGrimoire();
         if (partie.activeSelf) UpdatePartie();
         if (fin.activeSelf) UpdateFin();
     }
@@ -42,6 +48,7 @@ public class UIJeu : MonoBehaviour
     void UpdateChaudron()
     {
         or.text = "Or : " + Save.Or;
+        trouvees.text = "Grimoire " + jeu.grimoire.NbTrouvees() + "/" + jeu.grimoire.potions.Length;
 
         sablier.interactable = Save.Sablier < jeu.niveauMax && Save.Or >= jeu.PrixSablier();
         foule.interactable = Save.Foule < jeu.niveauMax && Save.Or >= jeu.PrixFoule();
@@ -70,6 +77,18 @@ public class UIJeu : MonoBehaviour
         }
     }
 
+    void UpdateGrimoire()
+    {
+        for (int i = 0; i < noms.Length; i++)
+        {
+            Recette r = jeu.grimoire.potions[i];
+            int record = Save.Record(r);
+            bool connue = record >= 0;
+            noms[i].text = connue ? r.nom : "?";
+            details[i].text = connue ? r.a + " + " + r.b + ", record " + record : "";
+        }
+    }
+
     void UpdatePartie()
     {
         touches.text = "Touchés : " + jeu.touches;
@@ -93,5 +112,6 @@ public class UIJeu : MonoBehaviour
 
     // boutons
     public void Lancer() { jeu.Preparer(jeu.chaudron.Melange()); }
+    public void FermerGrimoire() { jeu.livreOuvert = false; }
     public void Quitter() { Application.Quit(); }
 }

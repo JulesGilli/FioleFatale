@@ -14,4 +14,12 @@ public class Grimoire : ScriptableObject
         }
         return null;
     }
+
+    public int NbTrouvees()
+    {
+        int n = 0;
+        foreach (Recette r in potions)
+            if (Save.Record(r) >= 0) n++;
+        return n;
+    }
 }

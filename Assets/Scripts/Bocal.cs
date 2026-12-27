@@ -14,6 +14,7 @@ public class Bocal : MonoBehaviour
     void OnMouseDown()
     {
         if (Jeu.instance.etat != Jeu.Etat.Chaudron) return;
+        if (Jeu.instance.livreOuvert) return;
         Jeu.instance.chaudron.Ajouter(this);
     }
 
