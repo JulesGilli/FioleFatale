@@ -12,7 +12,7 @@ public class Bombe : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        vel.y -= 12 * Time.deltaTime;
+        vel.y -= 18 * Time.deltaTime;
         transform.position += vel * Time.deltaTime;
         if (transform.position.y > 0) return;
 

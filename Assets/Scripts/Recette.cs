@@ -8,6 +8,7 @@ public class Recette : ScriptableObject
     public string nom;
     public Ingredient a, b;
     public Color couleur = Color.white;
+    public bool derniere;
 
     public float vitesse = 6;
     public float rayon = 1.3f;

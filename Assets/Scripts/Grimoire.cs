@@ -4,6 +4,7 @@ using UnityEngine;
 public class Grimoire : ScriptableObject
 {
     public Recette[] potions;
+    public Recette derniere;
 
     public Recette Trouve(Ingredient x, Ingredient y)
     {

@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 public class Jeu : MonoBehaviour
 {
     public static Jeu instance;
-    public enum Etat { Titre, Chaudron, Visee, Chute, Partie, Fin }
+    public enum Etat { Titre, Chaudron, Visee, Chute, Partie, Bouquet, Fin }
 
     public Foule foule;
     public Chaudron chaudron;
@@ -49,7 +49,7 @@ public class Jeu : MonoBehaviour
         if (etat != Etat.Partie) return;
         if (reste < 5 && Mathf.Ceil(reste) != Mathf.Ceil(reste - Time.deltaTime)) SFX.Play("tic");
         reste -= Time.deltaTime;
-        if (reste <= 0) Finir();
+        if (reste <= 0) StartCoroutine(Bouquet());
     }
 
     // position de la souris sur le sol
@@ -108,13 +108,22 @@ public class Jeu : MonoBehaviour
         touches = 0;
         cassees = 0;
         reste = duree + 5 * Save.Sablier;
+        if (recette.derniere) reste = 30;
         etat = Etat.Partie;
+    }
+
+    IEnumerator Bouquet()
+    {
+        etat = Etat.Bouquet;
+        potion.Eclate();
+        yield return new WaitForSeconds(1.8f);
+        Finir();
     }
 
     public void Touche()
     {
         // ceux qui meurent du poison apres la fin comptent pas
-        if (etat == Etat.Partie) touches++;
+        if (etat == Etat.Partie || etat == Etat.Bouquet) touches++;
     }
 
     void Finir()

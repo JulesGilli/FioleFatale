@@ -37,7 +37,7 @@ public class Potion : MonoBehaviour
         if (recette.roule) degats *= Mathf.Clamp(vel.magnitude / recette.vitesse, .5f, 1);
         Village.instance.Frapper(transform.position, rayon * .5f + .1f, degats * Time.deltaTime);
         // si elle tape un mur elle perd son elan
-        if (recette.roule) vel = Vector3.Lerp(vel, (transform.position - avant) / Time.deltaTime, 10 * Time.deltaTime);
+        if (recette.roule && Time.deltaTime > 0) vel = Vector3.Lerp(vel, (transform.position - avant) / Time.deltaTime, 10 * Time.deltaTime);
 
         if (recette.flaque > 0) Flaques();
         if (recette.explosion > 0) Volcan();
@@ -90,5 +90,12 @@ public class Potion : MonoBehaviour
         SFX.Play("boum");
         Jeu.instance.foule.Touche(p, rayon, recette);
         Village.instance.Frapper(p, rayon * .5f, rayon * 2);
+    }
+
+    // le gros boum de la fin
+    public void Eclate()
+    {
+        corps.gameObject.SetActive(false);
+        Explosion(transform.position, recette.derniere ? 11 : 5);
     }
 }

@@ -14,6 +14,7 @@ public class UIJeu : MonoBehaviour
     [Header("grimoire")]
     public Text trouvees;
     public Text[] noms, details;
+    public GameObject dernierePage, pageCollee;
 
     [Header("partie")]
     public Text touches;
@@ -22,6 +23,7 @@ public class UIJeu : MonoBehaviour
     [Header("fin")]
     public Text finPotion;
     public Text finTouches, finMot, finMaisons, finOr;
+    public Text finBouton;
 
     Jeu jeu;
 
@@ -36,7 +38,7 @@ public class UIJeu : MonoBehaviour
         chaudron.SetActive(jeu.etat == Jeu.Etat.Chaudron && !jeu.livreOuvert);
         grimoire.SetActive(jeu.etat == Jeu.Etat.Chaudron && jeu.livreOuvert);
         visee.SetActive(jeu.etat == Jeu.Etat.Visee);
-        partie.SetActive(jeu.etat == Jeu.Etat.Partie);
+        partie.SetActive(jeu.etat == Jeu.Etat.Partie || jeu.etat == Jeu.Etat.Bouquet);
         fin.SetActive(jeu.etat == Jeu.Etat.Fin);
 
         if (chaudron.activeSelf) UpdateChaudron();
@@ -87,6 +89,9 @@ public class UIJeu : MonoBehaviour
             noms[i].text = connue ? r.nom : "?";
             details[i].text = connue ? r.a + " + " + r.b + ", record " + record : "";
         }
+        bool complet = jeu.grimoire.NbTrouvees() == jeu.grimoire.potions.Length;
+        dernierePage.SetActive(complet);
+        pageCollee.SetActive(!complet);
     }
 
     void UpdatePartie()
@@ -94,7 +99,7 @@ public class UIJeu : MonoBehaviour
         touches.text = "Touchés : " + jeu.touches;
         maisons.text = "Maisons : " + jeu.cassees;
         potion.text = jeu.recette.nom;
-        temps.text = Mathf.CeilToInt(jeu.reste).ToString();
+        temps.text = Mathf.CeilToInt(Mathf.Max(0, jeu.reste)).ToString();
     }
 
     void UpdateFin()
@@ -107,11 +112,20 @@ public class UIJeu : MonoBehaviour
         finMot.text = "";
         if (jeu.record) finMot.text = "Nouveau record !";
         if (jeu.nouvelle) finMot.text = "Nouvelle potion !";
+        if (jeu.recette.derniere) finMot.text = "Fin, merci d'avoir joué";
+        finBouton.text = jeu.recette.derniere ? "Retour au titre" : "Au chaudron";
     }
 
 
     // boutons
     public void Lancer() { jeu.Preparer(jeu.chaudron.Melange()); }
+    public void LancerDerniere() { jeu.Preparer(jeu.grimoire.derniere); }
     public void FermerGrimoire() { jeu.livreOuvert = false; }
     public void Quitter() { Application.Quit(); }
+
+    public void Continuer()
+    {
+        if (jeu.recette.derniere) jeu.Titre();
+        else jeu.Recommencer();
+    }
 }
