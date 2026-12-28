@@ -6,10 +6,25 @@ public class Maison : MonoBehaviour
     public GameObject debout, ruine;
     public GameObject[] gravats;
 
+    [Header("toit")]
+    public Color couleur = new Color(.89f, .4f, .25f);
+    public Material toit, faitage;
+
     [HideInInspector] public bool cassee;
 
     float vie;
     float tremble;
+
+    void Awake()
+    {
+        Peindre(gameObject);
+    }
+
+    void Peindre(GameObject g)
+    {
+        Utils.Teinte(g, toit, couleur);
+        Utils.Teinte(g, faitage, couleur * .8f);
+    }
 
     public void Reparer()
     {
@@ -43,8 +58,9 @@ public class Maison : MonoBehaviour
         {
             Vector3 r = Random.insideUnitSphere;
             GameObject g = Instantiate(prefab, transform.position + new Vector3(r.x, 2 + r.y, r.z), Random.rotation);
+            Peindre(g);
             Rigidbody rb = g.GetComponent<Rigidbody>();
-            rb.linearVelocity = dir + new Vector3(r.x * 4, Random.Range(3f, 6f), r.z * 4);
+            rb.linearVelocity = dir + new Vector3(r.x * 4, Random.Range(4f, 8f), r.z * 4);
             rb.angularVelocity = Random.insideUnitSphere * 8;
             Destroy(g, 4);
         }
