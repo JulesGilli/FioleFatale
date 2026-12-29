@@ -8,11 +8,13 @@ public class Village : MonoBehaviour
     public float rayonMaison = 1.8f;
 
     Maison[] maisons;
+    ObjetDecor[] objets;
 
     void Awake()
     {
         instance = this;
         maisons = GetComponentsInChildren<Maison>();
+        objets = GetComponentsInChildren<ObjetDecor>();
     }
 
     public static Vector3 PointAuHasard()
@@ -23,12 +25,16 @@ public class Village : MonoBehaviour
     public void Reparer()
     {
         foreach (Maison m in maisons) m.Reparer();
+        foreach (ObjetDecor o in objets) o.Remettre();
     }
 
     public void Frapper(Vector3 p, float rayon, float degats)
     {
         foreach (Maison m in maisons)
             if (Vector3.Distance(m.transform.position, p) < rayonMaison + rayon) m.Frapper(degats, p);
+
+        foreach (ObjetDecor o in objets)
+            o.Pousser(p, rayon * 2);
     }
 
     // repousse un point en dehors des maisons et du bord
@@ -42,6 +48,7 @@ public class Village : MonoBehaviour
             if (d.magnitude < rayonMaison + rayon)
                 p = m.transform.position + d.normalized * (rayonMaison + rayon);
         }
+        foreach (ObjetDecor o in objets) p = o.Evite(p, rayon);
         p.x = Mathf.Clamp(p.x, -X, X);
         p.z = Mathf.Clamp(p.z, -Z, Z);
         return p;
