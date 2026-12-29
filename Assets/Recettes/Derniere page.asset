@@ -16,6 +16,7 @@ MonoBehaviour:
   a: 0
   b: 0
   couleur: {r: 0.60784316, g: 0.27450982, b: 0.8666667, a: 1}
+  modele: {fileID: 919132149155446097, guid: 3d28d02cef39c4949b65fb7f5e44441a, type: 3}
   derniere: 1
   vitesse: 8
   rayon: 2.6

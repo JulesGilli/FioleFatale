@@ -56,6 +56,7 @@ public class Chaudron : MonoBehaviour
         Destroy(copie.gameObject);
         SFX.Play("ingredient");
         tremble = 1;
+        if (doses.Count == 0) yield break; // vidé entre temps
         liquide.material.color = c;
     }
 

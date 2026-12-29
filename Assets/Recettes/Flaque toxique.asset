@@ -16,6 +16,8 @@ MonoBehaviour:
   a: 1
   b: 1
   couleur: {r: 0.62352943, g: 0.8235294, b: 0.1254902, a: 1}
+  modele: {fileID: 919132149155446097, guid: e78553f381c21a24583ceb969c9123ba, type: 3}
+  derniere: 0
   vitesse: 4.5
   rayon: 1.2
   force: 2
@@ -23,3 +25,4 @@ MonoBehaviour:
   delai: 0.8
   flaque: 5
   explosion: 0
+  roule: 0

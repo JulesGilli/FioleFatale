@@ -2,18 +2,18 @@ using UnityEngine;
 
 public class Potion : MonoBehaviour
 {
-    public Transform corps;
     public Recette recette;
     public Flaque flaquePrefab;
     public Bombe bombePrefab;
     public Onde ondePrefab;
 
+    Transform corps;
     Vector3 vel;
     float timerFlaque, timerBoum;
 
     void Start()
     {
-        corps.GetComponent<Renderer>().material.color = recette.couleur;
+        corps = Instantiate(recette.modele, transform).transform;
         timerBoum = recette.explosion;
     }
 
@@ -47,15 +47,15 @@ public class Potion : MonoBehaviour
     {
         float s = 1 + Mathf.Sin(Time.time * 9) * .08f;
         float r = recette.rayon;
-        corps.localScale = new Vector3(r * 2 / s, r * 1.4f * s, r * 2 / s);
-        corps.localPosition = Vector3.up * r * .55f;
+        corps.localScale = new Vector3(r / s, r * s, r / s);
+        corps.localRotation = Quaternion.Euler(vel.z * 1.5f, -vel.x * 5, -vel.x);
     }
 
     void Rouler(Vector3 pas)
     {
         float r = recette.rayon;
         corps.localPosition = Vector3.up * r;
-        corps.localScale = Vector3.one * r * 2;
+        corps.localScale = Vector3.one * r;
         corps.Rotate(new Vector3(pas.z, 0, -pas.x), pas.magnitude / r * Mathf.Rad2Deg, Space.World);
     }
 

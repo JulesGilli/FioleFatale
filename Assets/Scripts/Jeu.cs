@@ -13,6 +13,7 @@ public class Jeu : MonoBehaviour
     public Grimoire grimoire;
     public Potion potionPrefab;
     public GameObject fiolePrefab;
+    public Material liquideFiole;
     public float duree = 30;
 
     [Header("shop")]
@@ -90,7 +91,7 @@ public class Jeu : MonoBehaviour
         SFX.Play("lance");
 
         GameObject fiole = Instantiate(fiolePrefab);
-        fiole.GetComponentInChildren<Renderer>().material.color = recette.couleur;
+        Utils.Teinte(fiole, liquideFiole, recette.couleur);
         float t = 0;
         while (t < 1)
         {
