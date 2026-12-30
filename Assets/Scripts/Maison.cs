@@ -52,6 +52,8 @@ public class Maison : MonoBehaviour
         Jeu.instance.cassees++;
         Jeu.instance.foule.Sortir(transform.position);
         SFX.Play("boum");
+        FX.Fumee(transform.position + Vector3.up, new Color(.86f, .78f, .68f), 22, 1.8f);
+        FX.Eclats(transform.position + Vector3.up * 1.5f, couleur, 14, 6);
 
         Vector3 dir = (transform.position - depuis).normalized * 3;
         foreach (GameObject prefab in gravats)

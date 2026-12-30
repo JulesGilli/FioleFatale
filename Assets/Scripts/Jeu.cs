@@ -105,6 +105,8 @@ public class Jeu : MonoBehaviour
         
         SFX.Play("verre");
         SFX.Play("splat");
+        FX.Eclats(p + Vector3.up * .5f, recette.couleur, 40, 7);
+        FX.Eclats(p + Vector3.up * .5f, new Color(.85f, .95f, .95f), 14, 6);
         cam.Secouer(1);
         potion = Instantiate(potionPrefab, p, Quaternion.identity);
         potion.recette = recette;
@@ -144,6 +146,7 @@ public class Jeu : MonoBehaviour
         if (nouvelle) gain *= 2;
         Save.Or += gain;
         PlayerPrefs.Save();
+        if (nouvelle || record) FX.Confettis(Vector3.up * 5, 200);
     }
 
     public void Recommencer()

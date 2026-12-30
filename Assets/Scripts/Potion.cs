@@ -10,6 +10,7 @@ public class Potion : MonoBehaviour
     Transform corps;
     Vector3 vel;
     float timerFlaque, timerBoum;
+    float distance;
 
     void Start()
     {
@@ -41,6 +42,7 @@ public class Potion : MonoBehaviour
 
         if (recette.flaque > 0) Flaques();
         if (recette.explosion > 0) Volcan();
+        Traces();
     }
 
     void Rebondir()
@@ -59,6 +61,16 @@ public class Potion : MonoBehaviour
         corps.Rotate(new Vector3(pas.z, 0, -pas.x), pas.magnitude / r * Mathf.Rad2Deg, Space.World);
     }
 
+    void Traces()
+    {
+        distance += vel.magnitude * Time.deltaTime;
+        if (distance < .7f) return;
+        distance = 0;
+        Vector3 p = transform.position + Vector3.up * .3f + Random.insideUnitSphere * recette.rayon * .5f;
+        if (recette.roule) FX.Fumee(p, new Color(.82f, .75f, .62f), 1, .4f);
+        else FX.Eclats(p, recette.couleur, 1, 2.5f);
+    }
+
     void Flaques()
     {
         timerFlaque -= Time.deltaTime;
@@ -66,7 +78,7 @@ public class Potion : MonoBehaviour
         timerFlaque = .3f;
         // hauteur random sinon ça clignote quand elles se superposent
         Vector3 p = transform.position + Vector3.up * Random.Range(.02f, .06f);
-        Flaque f = Instantiate(flaquePrefab, p, flaquePrefab.transform.rotation);
+        Flaque f = Instantiate(flaquePrefab, p, Quaternion.Euler(90, Random.Range(0, 360), 0));
         f.recette = recette;
     }
 
@@ -87,6 +99,8 @@ public class Potion : MonoBehaviour
     {
         Onde o = Instantiate(ondePrefab, p + Vector3.up * .12f, ondePrefab.transform.rotation);
         o.rayon = rayon;
+        FX.Fumee(p + Vector3.up * .4f, new Color(1, .72f, .4f), (int)(rayon * 5), rayon * .6f);
+        FX.Eclats(p + Vector3.up * .4f, new Color(1, .55f, .15f), (int)(rayon * 5), 3 + rayon);
         SFX.Play("boum");
         Jeu.instance.foule.Touche(p, rayon, recette);
         Village.instance.Frapper(p, rayon * .5f, rayon * 2);

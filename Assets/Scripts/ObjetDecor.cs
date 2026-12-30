@@ -36,6 +36,7 @@ public class ObjetDecor : MonoBehaviour
         rb.isKinematic = false;
         rb.linearVelocity = d.normalized * Random.Range(4f, 7f) + Vector3.up * Random.Range(6f, 10f);
         rb.angularVelocity = Random.insideUnitSphere * 7;
+        FX.Eclats(transform.position + Vector3.up * .5f, new Color(.55f, .36f, .22f), 6, 4);
     }
 
     public Vector3 Evite(Vector3 p, float r)
