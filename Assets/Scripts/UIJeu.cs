@@ -23,6 +23,7 @@ public class UIJeu : MonoBehaviour
     public Text maisons, temps, potion;
     public Image cercle;
     public GameObject bande;
+    public SuitObjet fleche;
 
     [Header("fin")]
     public Text finPotion;
@@ -108,6 +109,7 @@ public class UIJeu : MonoBehaviour
     void UpdatePartie()
     {
         potion.text = jeu.recette.nom;
+        if (jeu.grimoire.NbTrouvees() == 0) potion.text = "Bouge ta souris !";
         temps.text = Mathf.CeilToInt(Mathf.Max(0, jeu.reste)).ToString();
         touches.text = jeu.touches.ToString();
         maisons.text = jeu.cassees > 0 ? Maisons() : "";
@@ -119,6 +121,10 @@ public class UIJeu : MonoBehaviour
 
         timerBande -= Time.deltaTime;
         bande.SetActive(timerBande > 0 && jeu.etat == Jeu.Etat.Partie);
+
+        fleche.gameObject.SetActive(jeu.etat == Jeu.Etat.Partie);
+        fleche.cible = jeu.potion.transform;
+        fleche.decalage = Vector3.up * (jeu.recette.rayon * 2 + 1.2f);
     }
 
     void UpdateFin()
