@@ -98,12 +98,14 @@ public class Jeu : MonoBehaviour
             t += Time.deltaTime;
             fiole.transform.position = p + Vector3.up * (.5f + 18 * (1 - t));
             fiole.transform.Rotate(300 * Time.deltaTime, 0, 120 * Time.deltaTime);
+            cam.Suivre(p, 2);
             yield return null;
         }
         Destroy(fiole);
         
         SFX.Play("verre");
         SFX.Play("splat");
+        cam.Secouer(1);
         potion = Instantiate(potionPrefab, p, Quaternion.identity);
         potion.recette = recette;
         touches = 0;
@@ -116,6 +118,7 @@ public class Jeu : MonoBehaviour
     IEnumerator Bouquet()
     {
         etat = Etat.Bouquet;
+        cam.Secouer(1.6f);
         potion.Eclate();
         yield return new WaitForSeconds(1.8f);
         Finir();
