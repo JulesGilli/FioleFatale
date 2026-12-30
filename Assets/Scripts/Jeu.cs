@@ -130,6 +130,7 @@ public class Jeu : MonoBehaviour
     void Finir()
     {
         etat = Etat.Fin;
+        cam.Aller(cam.vueFin);
         SFX.Play("resultat");
         int ancien = Save.Record(recette);
         nouvelle = ancien < 0;
