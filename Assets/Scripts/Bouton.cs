@@ -19,7 +19,7 @@ public class Bouton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, 
 
     public void OnPointerEnter(PointerEventData e)
     {
-        if (b.interactable) transform.localScale = Vector3.one * 1.1f;
+        if (b.interactable) transform.localScale = Vector3.one * 1.06f;
     }
 
     public void OnPointerExit(PointerEventData e)
