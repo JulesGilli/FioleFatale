@@ -25,7 +25,7 @@ public class Potion : MonoBehaviour
 
         //transform.position = Jeu.instance.Souris();
         Vector3 d = Jeu.instance.Souris() - transform.position;
-        Vector3 voulu = Vector3.ClampMagnitude(d * 3, 1) * recette.vitesse;
+        Vector3 voulu = Vector3.ClampMagnitude(d * 2, 1) * recette.vitesse;
         vel = Vector3.Lerp(vel, voulu, (recette.roule ? 3 : 5) * Time.deltaTime);
         Vector3 avant = transform.position;
         transform.position = Village.instance.Evite(transform.position + vel * Time.deltaTime, rayon * .5f);
@@ -87,6 +87,7 @@ public class Potion : MonoBehaviour
         timerBoum -= Time.deltaTime;
         if (timerBoum > 0) return;
         timerBoum = recette.explosion;
+        SFX.Play("feu");
         for (int i = 0; i < 5; i++)
         {
             Vector2 r = Random.insideUnitCircle.normalized * Random.Range(2f, 4.5f);

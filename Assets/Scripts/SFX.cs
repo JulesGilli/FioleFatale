@@ -37,7 +37,7 @@ public class SFX : MonoBehaviour
     {
         Play("choc" + Random.Range(1, 4));
         // pas trop de cris en meme temps sinon c'est l'enfer
-        if (Time.time - instance.dernierCri < .1f) return;
+        if (Time.time - instance.dernierCri < .25f) return;
         instance.dernierCri = Time.time;
         Play("cri" + Random.Range(1, 4));
     }

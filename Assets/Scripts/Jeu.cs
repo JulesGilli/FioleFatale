@@ -146,7 +146,11 @@ public class Jeu : MonoBehaviour
         if (nouvelle) gain *= 2;
         Save.Or += gain;
         PlayerPrefs.Save();
-        if (nouvelle || record) FX.Confettis(Vector3.up * 5, 200);
+        if (nouvelle || record)
+        {
+            FX.Confettis(Vector3.up * 5, 200);
+            SFX.Play("fete");
+        }
     }
 
     public void Recommencer()

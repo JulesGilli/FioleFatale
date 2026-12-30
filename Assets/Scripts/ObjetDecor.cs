@@ -26,17 +26,18 @@ public class ObjetDecor : MonoBehaviour
         transform.rotation = rotDepart;
     }
 
-    public void Pousser(Vector3 p, float distance)
+    public bool Pousser(Vector3 p, float distance)
     {
-        if (tombe) return;
+        if (tombe) return false;
         Vector3 d = posDepart - p;
-        if (d.magnitude > distance + rayon) return;
+        if (d.magnitude > distance + rayon) return false;
 
         tombe = true;
         rb.isKinematic = false;
         rb.linearVelocity = d.normalized * Random.Range(4f, 7f) + Vector3.up * Random.Range(6f, 10f);
         rb.angularVelocity = Random.insideUnitSphere * 7;
         FX.Eclats(transform.position + Vector3.up * .5f, new Color(.55f, .36f, .22f), 6, 4);
+        return true;
     }
 
     public Vector3 Evite(Vector3 p, float r)

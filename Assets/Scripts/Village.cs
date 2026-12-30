@@ -33,8 +33,10 @@ public class Village : MonoBehaviour
         foreach (Maison m in maisons)
             if (Vector3.Distance(m.transform.position, p) < rayonMaison + rayon) m.Frapper(degats, p);
 
+        bool touche = false;
         foreach (ObjetDecor o in objets)
-            o.Pousser(p, rayon * 2);
+            if (o.Pousser(p, rayon * 2)) touche = true;
+        if (touche) SFX.Play("casse");
     }
 
     // repousse un point en dehors des maisons et du bord

@@ -23863,6 +23863,18 @@ MonoBehaviour:
   - nom: resultat
     clip: {fileID: 8300000, guid: 63b18f02b107ec445986ff0a1a33adc0, type: 3}
     volume: 0.8
+  - nom: page
+    clip: {fileID: 8300000, guid: 69c7eb26e7556df428770a994cc1616a, type: 3}
+    volume: 0.8
+  - nom: casse
+    clip: {fileID: 8300000, guid: 2e987974e7cf2194f9b61ec0b615c805, type: 3}
+    volume: 0.45
+  - nom: feu
+    clip: {fileID: 8300000, guid: 29a221a83f5bb914c86c9cff04dc5141, type: 3}
+    volume: 0.5
+  - nom: fete
+    clip: {fileID: 8300000, guid: f826951e02be3374bab31bea899da85f, type: 3}
+    volume: 0.8
 --- !u!82 &1614412055
 AudioSource:
   m_ObjectHideFlags: 0
