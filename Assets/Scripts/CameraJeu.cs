@@ -31,6 +31,11 @@ public class CameraJeu : MonoBehaviour
         transform.rotation = vue.rotation;
     }
 
+    public bool Arrivee()
+    {
+        return Vector3.Distance(transform.position, vue.position) < .7f;
+    }
+
     public void Suivre(Vector3 p, float z)
     {
         suivi = p;

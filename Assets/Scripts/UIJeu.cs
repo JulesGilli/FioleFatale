@@ -41,9 +41,9 @@ public class UIJeu : MonoBehaviour
     void Update()
     {
         titre.SetActive(jeu.etat == Jeu.Etat.Titre);
-        chaudron.SetActive(jeu.etat == Jeu.Etat.Chaudron && !jeu.livreOuvert);
+        chaudron.SetActive(jeu.etat == Jeu.Etat.Chaudron && !jeu.livreOuvert && jeu.cam.Arrivee());
         grimoire.SetActive(jeu.etat == Jeu.Etat.Chaudron && jeu.livreOuvert);
-        visee.SetActive(jeu.etat == Jeu.Etat.Visee);
+        visee.SetActive(jeu.etat == Jeu.Etat.Visee && jeu.cam.Arrivee());
         partie.SetActive(jeu.etat == Jeu.Etat.Partie || jeu.etat == Jeu.Etat.Bouquet);
         fin.SetActive(jeu.etat == Jeu.Etat.Fin);
 
