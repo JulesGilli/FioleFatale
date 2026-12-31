@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class UIJeu : MonoBehaviour
 {
-    public GameObject titre;
+    public GameObject titre, quitter;
     public GameObject chaudron, grimoire, visee, partie, fin;
     public Color encre, pale, craie, rouge;
 
@@ -37,6 +37,9 @@ public class UIJeu : MonoBehaviour
     void Start()
     {
         jeu = Jeu.instance;
+#if UNITY_WEBGL
+        quitter.SetActive(false);
+#endif
     }
 
     void Update()

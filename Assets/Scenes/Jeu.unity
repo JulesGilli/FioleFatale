@@ -10389,6 +10389,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIJeu
   titre: {fileID: 1802744800}
+  quitter: {fileID: 470010598}
   chaudron: {fileID: 1382529537}
   grimoire: {fileID: 820829127}
   visee: {fileID: 1553035908}
