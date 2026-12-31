@@ -6619,7 +6619,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.4509804}
+  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.8039216}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10335,7 +10335,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.4509804}
+  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.8039216}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -10395,7 +10395,7 @@ MonoBehaviour:
   partie: {fileID: 1580271314}
   fin: {fileID: 1631508829}
   encre: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 1}
-  pale: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.4509804}
+  pale: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.8039216}
   craie: {r: 1, g: 0.9098039, b: 0.70980394, a: 1}
   rouge: {r: 1, g: 0.2627451, b: 0.17254902, a: 1}
   or: {fileID: 1793768270}
@@ -11644,7 +11644,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.4509804}
+  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.8039216}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -12602,7 +12602,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.4509804}
+  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.8039216}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -23152,7 +23152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.4509804}
+  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.8039216}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -24122,7 +24122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.4509804}
+  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.8039216}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -24463,7 +24463,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.4509804}
+  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.8039216}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -25428,7 +25428,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.4509804}
+  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.8039216}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -26208,7 +26208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.4509804}
+  m_Color: {r: 0.043137256, g: 0.015686275, b: 0.011764706, a: 0.8039216}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
